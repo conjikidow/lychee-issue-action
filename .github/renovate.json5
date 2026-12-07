@@ -102,6 +102,20 @@
       ],
       fileFormat: 'yaml',
       matchStrings: [
+        'jobs.*.steps[$exists(env.SHFMT_VERSION)].{ "currentValue": env.SHFMT_VERSION }',
+      ],
+      depNameTemplate: 'mvdan/sh',
+      datasourceTemplate: 'go',
+      packageNameTemplate: 'mvdan.cc/sh/v3',
+      extractVersionTemplate: '^v(?<version>.+)$',
+    },
+    {
+      customType: 'jsonata',
+      managerFilePatterns: [
+        '/^\\.github/workflows/.*\\.ya?ml$/',
+      ],
+      fileFormat: 'yaml',
+      matchStrings: [
         'jobs.*.steps[$substringBefore(uses, "@") = "tombi-toml/setup-tombi"].{ "currentValue": with.version }',
       ],
       depNameTemplate: 'tombi-toml/tombi',
@@ -207,6 +221,13 @@
         'scop/pre-commit-shfmt',
       ],
       versioning: 'pep440',
+    },
+    {
+      matchDepNames: [
+        'mvdan/sh',
+        'scop/pre-commit-shfmt',
+      ],
+      groupName: 'shfmt',
     },
     {
       matchDepNames: [
